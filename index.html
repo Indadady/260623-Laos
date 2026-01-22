@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- 🚨 Google Analytics (GA4) - Tourmaker 통합 관리 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <!-- // Google Analytics 끝 -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>라오스 힐링 & 액티비티 5일 | 투어메이커</title>
+    
+    <!-- 📢 카카오톡/SNS 공유 시 보여질 썸네일 설정 (Open Graph) -->
+    <meta property="og:title" content="라오스 비엔티엔/방비엥 3박 5일 프리미엄 여행">
+    <meta property="og:description" content="No팁/No옵션/No쇼핑! 짚라인+버기카+블루라군+마사지까지 풀포함 된 완벽한 힐링 여행">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?q=80&w=1920&auto=format&fit=crop">
+    <meta property="og:url" content=""> 
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 폰트: 우아한 명조체(Playfair) + 가독성 고딕(Noto Sans) 조합 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f0fdf4; color: #1e293b; } /* Green-50 base */
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Hero Background - Laos Landscape */
+        .hero-bg-laos { 
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1540611025311-01df3cef54b5?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        } 
+        
+        /* Interactive Elements */
+        .nav-link { transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #15803d; border-bottom-color: #15803d; } /* Green-700 */
+        
+        .tab-btn { transition: all 0.3s; }
+        .tab-btn.active { background-color: #15803d; color: white; border-color: #15803d; }
+        
+        /* Timeline Styling */
+        .timeline-item::before { content: ''; position: absolute; left: 11px; top: 12px; bottom: -12px; width: 2px; background-color: #e2e8f0; }
+        .timeline-item:last-child::before { display: none; }
+        
+        html { scroll-behavior: smooth; }
+        .hover-zoom { transition: transform 0.5s ease; }
+        .hover-zoom:hover { transform: scale(1.03); }
+
+        /* Video Play Overlay */
+        .play-overlay { background: rgba(0, 0, 0, 0.3); transition: all 0.3s; }
+        .group:hover .play-overlay { background: rgba(0, 0, 0, 0.1); }
+        .play-icon { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .group:hover .play-icon { transform: scale(1.1); }
+
+        /* Notepad Style */
+        .notepad {
+            background-color: #fefce8; /* Yellow-50 */
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+            border-left: 4px solid #15803d;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .notepad:focus { outline: none; background-color: #fef9c3; }
+
+        /* Horizontal Scroll Hide */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-green-200 selection:text-green-900">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-green-100">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & D-Day -->
+                <div class="flex-shrink-0 flex items-center gap-3" onclick="window.scrollTo(0,0)">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Logo" class="h-8 w-auto cursor-pointer">
+                    <div id="d-day-badge" class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md animate-pulse">
+                        Calculating...
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <a href="#mynote" class="text-green-600 font-bold text-sm"><i class="fa-solid fa-pen-to-square"></i> 기록하기</a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6 text-sm font-medium text-slate-500">
+                        <a href="#home"        class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600 active">홈</a>
+                        <a href="#highlight"   class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600">핵심 포인트</a>
+                        <a href="#stay"        class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600">숙소</a>
+                        <a href="#activities"  class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600">액티비티</a>
+                        <a href="#mood"        class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600">무드뷰</a>
+                        <a href="#timeline"    class="nav-link px-1 py-4 border-b-2 border-transparent hover:text-green-600">일정표</a>
+                        <a href="#mynote"      class="nav-link px-1 py-4 border-b-2 border-transparent text-green-600 font-bold"><i class="fa-solid fa-pen-to-square"></i> MY 노트</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Secondary Nav -->
+        <div class="md:hidden overflow-x-auto whitespace-nowrap bg-white border-b border-slate-100 no-scrollbar">
+            <div class="flex px-4 space-x-6 text-xs font-medium text-slate-500 h-10 items-center">
+                <a href="#home">홈</a>
+                <a href="#highlight">핵심</a>
+                <a href="#stay">숙소</a>
+                <a href="#activities">액티비티</a>
+                <a href="#timeline">일정표</a>
+                <a href="#pretravel" class="text-green-600 font-bold">준비/안전</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg-laos text-white text-center flex flex-col items-center justify-center min-h-[85vh] relative px-4">
+            <div class="animate-fade-in z-10 max-w-4xl">
+                <!-- 프로모션 배지 -->
+                <div class="inline-block mb-6 animate-bounce">
+                    <span class="py-2 px-4 rounded-full bg-green-600/90 backdrop-blur-md border border-green-400 text-sm font-bold text-white shadow-lg">
+                         No쇼핑 · No옵션 · No팁
+                    </span>
+                </div>
+                
+                <h1 class="font-serif text-3xl md:text-5xl mb-6 leading-tight drop-shadow-2xl font-bold">
+                    <span class="text-green-300">청춘의 낙원</span>, 라오스<br>
+                    비엔티엔 & 방비엥 힐링 투어
+                </h1>
+                
+                <p class="text-base md:text-lg text-white/95 font-light mb-8 max-w-xl mx-auto leading-relaxed drop-shadow-lg bg-black/20 p-4 rounded-xl backdrop-blur-sm">
+                    스트레스 없는 <strong>'3無(노팁/노옵션/노쇼핑)'</strong> 고품격 패키지.<br>
+                    <strong>32만원 상당의 액티비티</strong>가 모두 포함된<br>
+                    가장 완벽한 라오스 여행을 만나보세요.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-3 text-sm md:text-base font-bold">
+                    <div class="bg-black/30 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full">
+                        🗓️ 2026.06.23(화) - 06.27(토)
+                    </div>
+                    <div class="bg-orange-600/90 backdrop-blur-md border border-orange-500 px-6 py-3 rounded-full shadow-lg">
+                        ✈️ 제주항공 (7C) | 3박 5일
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-8 animate-bounce text-white/50">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section id="highlight" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-green-600 font-bold tracking-widest text-xs uppercase">Why This Trip?</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mt-2 text-slate-800">여행 핵심 포인트 3</h2>
+                </div>
+                <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+                    <!-- Point 1 -->
+                    <div class="bg-green-50/50 border border-green-100 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            🚫
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">3無 안심 여행</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            패키지 여행의 부담을 완전히 덜었습니다.<br>
+                            <strong>노쇼핑, 노옵션, 노팁!</strong><br>
+                            현지 추가 비용 걱정 없이 오직 여행에만<br>
+                            집중할 수 있는 프리미엄 일정입니다.
+                        </p>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="bg-green-50/50 border border-green-100 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            🚣
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">액티비티 풀 패키지</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            추가 비용 없이 즐기는 <strong>$320 상당의 특전!</strong><br>
+                            짚라인, 버기카, 카약킹, 롱테일 보트,<br>
+                            그리고 블루라군까지 모두 포함되어 있습니다.
+                        </p>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="bg-green-50/50 border border-green-100 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            🏨
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">전 일정 품격 호텔</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            라오스 여행의 품격을 높이는 숙소 선정.<br>
+                            <strong>방비엥 티마크 호텔 & 비엔티엔 돈찬 팰리스</strong><br>
+                            (또는 동급)의 5성급 호텔에서 편안한<br>
+                            휴식을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accommodations Section -->
+        <section id="stay" class="py-20 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-12">
+                        <span class="bg-slate-200 text-slate-600 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block">Accommodations</span>
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900">편안한 휴식, 품격 호텔</h2>
+                    </div>
+
+                    <div class="space-y-16">
+                        <!-- Hotel 1: T-Mark Vang Vieng -->
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div class="order-2 lg:order-1 space-y-6">
+                                <div>
+                                    <span class="text-green-600 font-bold text-sm tracking-widest">2~3일차 (2박)</span>
+                                    <h3 class="text-3xl font-serif font-bold text-slate-800 mt-1">티마크 리조트 방비엥 <span class="text-lg font-light text-slate-500 block sm:inline">| T-Mark Resort</span></h3>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-justify">
+                                    방비엥의 쏭강변에 위치한 현대적이고 깔끔한 리조트입니다. 아름다운 카르스트 산맥 뷰를 자랑하며, 한국인 여행객들에게 특히 사랑받는 쾌적한 객실 컨디션을 보유하고 있습니다.
+                                </p>
+                                <ul class="grid grid-cols-2 gap-3 text-sm text-slate-700">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 쏭강 리버뷰</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 야외 수영장 보유</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 여행자 거리 접근성</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 깔끔한 객실 컨디션</li>
+                                </ul>
+                                <a href="https://www.google.com/maps/search/?api=1&query=T-Mark+Resort+Vang+Vieng" target="_blank" class="inline-flex items-center text-green-600 font-bold hover:underline mt-2">
+                                    <i class="fa-solid fa-map-location-dot mr-2"></i> 구글 지도로 위치 보기
+                                </a>
+                            </div>
+                            <div class="order-1 lg:order-2 grid grid-cols-2 gap-3">
+                                <!-- 티마크 대표 이미지 -->
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/275328889.jpg?k=3a6540c439167e42964344463768297750170068364887375267023348888046&o=&hp=1" alt="티마크 전경" class="col-span-2 w-full h-64 object-cover rounded-2xl shadow-md hover-zoom">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/275328906.jpg?k=95f8428801456184517377517173267156557855013063851752303022510255&o=&hp=1" alt="티마크 수영장" class="w-full h-40 object-cover rounded-xl shadow-sm hover-zoom">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/275328904.jpg?k=7007786445330335756470355474345260027170845347200742511413803853&o=&hp=1" alt="티마크 객실" class="w-full h-40 object-cover rounded-xl shadow-sm hover-zoom">
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-200">
+
+                        <!-- Hotel 2: Don Chan Palace -->
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- 돈찬 팰리스 대표 이미지 -->
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/49646435.jpg?k=e340263660506307374751473205045434460505167067332205566671120017&o=&hp=1" alt="돈찬 팰리스 외관" class="col-span-2 w-full h-64 object-cover rounded-2xl shadow-md hover-zoom">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/33589417.jpg?k=7634351025646162125676707324021752712215264350170043135061645064&o=&hp=1" alt="돈찬 로비" class="w-full h-40 object-cover rounded-xl shadow-sm hover-zoom">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/33589454.jpg?k=1214300346377755374163467614050212042730310221375171630132333454&o=&hp=1" alt="돈찬 객실" class="w-full h-40 object-cover rounded-xl shadow-sm hover-zoom">
+                            </div>
+                            <div class="space-y-6">
+                                <div>
+                                    <span class="text-green-600 font-bold text-sm tracking-widest">1일차 (1박)</span>
+                                    <h3 class="text-3xl font-serif font-bold text-slate-800 mt-1">돈찬 팰리스 호텔 <span class="text-lg font-light text-slate-500 block sm:inline">| Don Chan Palace</span></h3>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-justify">
+                                    비엔티엔의 랜드마크이자 메콩강변에 우뚝 솟은 5성급 호텔입니다. 최고의 전망을 자랑하며, 국빈들이 자주 투숙하는 유서 깊은 호텔로 편안하고 품격 있는 서비스를 제공합니다.
+                                </p>
+                                <ul class="grid grid-cols-2 gap-3 text-sm text-slate-700">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 비엔티엔 랜드마크</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 환상적인 메콩강 뷰</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 야시장 접근성 우수</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 고층 스카이 라운지</li>
+                                </ul>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Don+Chan+Palace+Hotel+Vientiane" target="_blank" class="inline-flex items-center text-green-600 font-bold hover:underline mt-2">
+                                    <i class="fa-solid fa-map-location-dot mr-2"></i> 구글 지도로 위치 보기
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section (Included) -->
+        <section id="activities" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-green-600 font-bold tracking-widest uppercase">Included Premium Activities</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mt-2">추가 비용 0원, 모든 것이 포함된 여행</h2>
+                    <p class="text-slate-500 mt-4">옵션 강요 없는 100% 포함 일정으로 라오스의 매력을 만끽하세요.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+                    <!-- Card 1: Dynamic Activities -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all group h-full">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1000&auto=format&fit=crop" alt="Laos Adventure" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <h3 class="text-2xl font-bold text-white tracking-wider border-2 border-white px-6 py-2">DYNAMIC LAOS</h3>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h4 class="font-bold text-lg text-slate-800 mb-4 border-l-4 border-green-500 pl-3">포함된 액티비티 ($150 상당)</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">스릴</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">정글 짚라인 체험 ($60)</strong>
+                                        <p class="text-xs text-slate-500">방비엥 대자연 위를 나르는 짜릿한 경험</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">질주</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">오프로드 버기카 ($60)</strong>
+                                        <p class="text-xs text-slate-500">거친 흙길을 달리며 즐기는 스피드 (2인 1조)</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">낭만</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">쏭강 카약킹 & 롱테일 보트 ($60)</strong>
+                                        <p class="text-xs text-slate-500">쏭강의 절경을 감상하며 즐기는 뱃놀이</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Healing & Nature -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all group h-full">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?q=80&w=1000&auto=format&fit=crop" alt="Healing Laos" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <h3 class="text-2xl font-bold text-white tracking-wider border-2 border-white px-6 py-2">HEALING NATURE</h3>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h4 class="font-bold text-lg text-slate-800 mb-4 border-l-4 border-green-500 pl-3">힐링 & 투어 포인트 ($170 상당)</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">명소</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">블루라군 & 탐남동굴 튜빙</strong>
+                                        <p class="text-xs text-slate-500">에메랄드빛 천연 수영장과 신비로운 동굴 탐험</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">힐링</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">전신 마사지 2시간 ($40)</strong>
+                                        <p class="text-xs text-slate-500">여행의 피로를 풀어주는 120분 풀코스 마사지</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 whitespace-nowrap">체험</span>
+                                    <div>
+                                        <strong class="text-slate-800 text-sm block">오가닉 팜 & 야시장 투어</strong>
+                                        <p class="text-xs text-slate-500">열대과일 시식과 라오스의 밤거리 체험</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Preview (Video) -->
+        <section id="mood" class="py-20 bg-slate-50 border-t border-slate-200">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-green-600 font-bold tracking-widest uppercase">Mood Preview</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mt-2">미리 만나는 라오스의 낭만</h2>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- Video Container -->
+                    <div class="bg-white p-3 rounded-2xl shadow-xl border border-green-100">
+                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, '1IIXjfDRa_o')">
+                            <!-- Thumbnail -->
+                            <img src="https://img.youtube.com/vi/1IIXjfDRa_o/maxresdefault.jpg" alt="Laos Mood Video" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            
+                            <!-- Play Button -->
+                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                    <span class="text-white text-4xl ml-2">▶</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Text Overlay -->
+                            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+                                <p class="text-white font-bold text-xl font-serif">Cinematic Vang Vieng</p>
+                                <p class="text-white/80 text-sm">Tourmaker Curated</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-slate-500 text-sm mt-4">
+                        <i class="fa-solid fa-headphones mr-1"></i> 영상을 재생하고 방비엥의 대자연을 미리 느껴보세요.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-800 mb-3">3박 5일 상세 여정</h2>
+                    
+                    <a href="https://www.modetour.com/package/104917464" target="_blank" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-xs py-2.5 px-5 rounded-full transition-all shadow-md hover:shadow-lg mb-2">
+                        <span class="font-bold">📄 원문 일정표 확인하기 (모두투어)</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+
+                    <p class="text-green-500 text-sm font-bold mt-4">※ 현지 사정에 따라 일정 순서는 변경될 수 있습니다.</p>
+                </div>
+                
+                <!-- Tab Navigation -->
+                <div class="max-w-5xl mx-auto bg-slate-50 rounded-t-2xl shadow-sm border-b overflow-hidden flex flex-wrap">
+                    <button class="tab-btn active flex-1 py-4 font-bold text-xs md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day1">1일차</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-xs md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day2">2일차</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-xs md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors text-green-700" data-tab="day3">3일차</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-xs md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day4">4일차</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-xs md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day5">5일차</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="max-w-5xl mx-auto bg-white rounded-b-2xl shadow-xl p-6 md:p-12 min-h-[400px] border border-slate-100">
+                    <div id="tabs-content">
+                        <!-- JS renders content here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Travel & Personal Assistant -->
+        <section id="pretravel" class="py-20 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+                    
+                    <!-- 1. Airport Meeting & Essentials -->
+                    <div class="space-y-8">
+                        <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-passport text-green-600 mr-2"></i> 출발 안내</h2>
+                        
+                        <!-- Meeting Card -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-500">
+                            <h3 class="font-bold text-lg mb-4 text-slate-900">🛫 인천공항 출국 안내</h3>
+                            <div class="space-y-4 text-sm text-slate-700">
+                                <div class="p-3 bg-slate-50 rounded-lg">
+                                    <p class="font-bold text-slate-800 mb-1">기본: 개별 수속</p>
+                                    <p class="text-xs text-slate-600">공항 도착 후 별도 미팅 없이 바로 <strong>인천공항 제1터미널</strong>에서 개별적으로 수속을 진행해주세요. (출발 3시간 전 도착 권장)</p>
+                                </div>
+                                
+                                <div class="flex justify-between pt-2 border-t border-slate-100">
+                                    <span class="text-slate-500">편명</span>
+                                    <strong>제주항공 7C2401 (20:20 출발)</strong>
+                                </div>
+                                <div class="flex justify-between pt-2">
+                                    <span class="text-slate-500">도착</span>
+                                    <strong>비엔티엔 왓따이 공항 (23:50)</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Check List -->
+                        <div id="checklist" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold text-lg text-slate-900">🎒 라오스 체크리스트</h3>
+                                <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-green-600 underline">초기화</button>
+                            </div>
+                            <div id="checklist-container" class="space-y-3 h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- JS items -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. My Yellow Note -->
+                    <div id="mynote" class="flex flex-col h-full">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-8"><i class="fa-solid fa-pen-fancy text-amber-500 mr-2"></i> MY 노트</h2>
+                        <div class="relative flex-grow">
+                            <textarea id="travel-memo" 
+                                class="notepad w-full h-[450px] p-6 text-base text-slate-700 resize-none rounded-r-lg"
+                                placeholder="쇼핑 리스트, 환전 계획, 팁($1) 준비 등...&#10;나만의 여행 메모를 자유롭게 적어보세요.&#10;(내용은 핸드폰에 자동 저장됩니다)"></textarea>
+                            
+                            <div id="save-status" class="absolute bottom-4 right-4 text-xs text-slate-400">
+                                자동 저장 대기중...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contact -->
+        <section class="py-12 bg-slate-900 text-slate-300 border-t border-slate-800">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-lg font-bold text-white mb-6">비상 연락망</h2>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-10 text-sm">
+                    <div class="bg-slate-800 px-6 py-3 rounded-lg">
+                        <span class="block text-xs text-slate-500 mb-1">투어메이커 (한국)</span>
+                        <a href="tel:01094437881" class="text-green-400 font-bold">010-9443-7881 (이재명)</a>
+                    </div>
+                    <div class="bg-slate-800 px-6 py-3 rounded-lg">
+                        <span class="block text-xs text-slate-500 mb-1">주 라오스 대사관</span>
+                        <a href="tel:+856213520313" class="text-white font-bold">+856-21-352-031~3</a>
+                    </div>
+                    <div class="bg-slate-800 px-6 py-3 rounded-lg">
+                        <span class="block text-xs text-slate-500 mb-1">영사 콜센터 (24시)</span>
+                        <span class="text-white font-bold">+82-2-3210-0404</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-12 text-center">
+        <div class="container mx-auto px-4">
+            
+            <div class="max-w-2xl mx-auto border-t border-slate-800 pt-8 mt-4">
+                <p class="text-xs text-slate-400 mb-6 leading-relaxed">
+                    본 상품은 <strong class="text-slate-200">모두투어</strong>와 정식 제휴를 맺은 <strong class="text-slate-200">투어메이커</strong>가<br class="hidden sm:block"> 판매, 예약, 결제 및 고객관리를 전담합니다.
+                </p>
+                
+                <div class="flex items-center justify-center gap-6 mb-8 opacity-80 hover:opacity-100 transition-opacity">
+                    <!-- 투어메이커 로고 -->
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker" class="h-8 w-auto grayscale invert">
+                    <span class="text-slate-700 text-xl font-thin">|</span>
+                    <!-- 모두투어 로고 -->
+                    <img src="https://ditto-phinf.pstatic.net/20240627_79/1719469654080HkLus_PNG/667d06536a4e8e22f07d8c39.png" alt="Mode Tour" class="h-6 w-auto grayscale invert brightness-200">
+                </div>
+                
+                <p class="text-[10px] text-slate-600 mt-8">&copy; 2026 Tourmaker. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Video Play Logic
+        function playVideo(element, videoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            iframe.title = "YouTube Video";
+            iframe.className = "w-full h-full";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            element.innerHTML = '';
+            element.appendChild(iframe);
+            element.classList.remove('cursor-pointer', 'group');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // 0. D-Day Counter (2026.06.23)
+            const dDayBadge = document.getElementById('d-day-badge');
+            const today = new Date(); today.setHours(0,0,0,0);
+            const startDate = new Date('2026-06-23T00:00:00');
+            const endDate = new Date('2026-06-27T00:00:00');
+
+            if (today < startDate) {
+                const diff = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
+                dDayBadge.innerText = `D-${diff} 설렘가득`;
+            } else if (today <= endDate) {
+                const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+                dDayBadge.innerText = `여행 ${diff}일차`;
+                dDayBadge.className = 'bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md animate-bounce';
+            } else {
+                dDayBadge.innerText = "여행 종료";
+                dDayBadge.className = 'bg-slate-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+            }
+
+            // 1. Navigation Scroll Spy
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active', 'text-green-600', 'border-green-600');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active', 'text-green-600', 'border-green-600');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.15 });
+            sections.forEach(section => observer.observe(section));
+
+            // 2. Schedule Data (Laos Itinerary)
+            const scheduleData = {
+                day1: {
+                    title: 'Day 1: 6/23 (화) - 라오스로 출발',
+                    items: [
+                        { time: '17:00', desc: '인천공항 개별 수속 (제1터미널)', icon: '🛫' },
+                        { time: '20:20', desc: '인천 출발 (7C2401) <span class="text-xs text-slate-400">약 5시간 30분 소요</span>', icon: '✈️' },
+                        { time: '23:50', desc: '비엔티엔 도착 & 가이드 미팅', icon: '🛬' },
+                        { time: '숙소', desc: '<strong>돈찬 팰리스 호텔</strong> 체크인 및 휴식', icon: '🏨' }
+                    ]
+                },
+                day2: {
+                    title: 'Day 2: 6/24 (수) - 비엔티엔 & 방비엥',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 후 시내 관광', icon: '☕' },
+                        { time: '관광', desc: '<strong>탓루앙 사원</strong> (황금사원) & <strong>왓시사켓</strong>', icon: '🏯' },
+                        { time: '이동', desc: '방비엥으로 이동 <span class="text-xs text-slate-400">(고속도로 약 1시간 30분)</span>', icon: '🚌' },
+                        { time: '액티비티', desc: '<strong class="text-green-600">정글 짚라인 & 탐남동굴 튜빙</strong> 체험', icon: '🧗' },
+                        { time: '액티비티', desc: '<strong>탐쌍(코끼리) 동굴</strong> 관광 & <strong>쏭강 카약킹</strong>', icon: '🚣' },
+                        { time: '석식', desc: '오리백숙 특식 & 여행자 거리 자유시간', icon: '🍗' }
+                    ]
+                },
+                day3: {
+                    title: 'Day 3: 6/25 (목) - 다이나믹 방비엥',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 및 자유시간', icon: '🌞' },
+                        { time: '액티비티', desc: '<strong class="text-green-600">오프로드 버기카</strong> 탑승하여 블루라군 이동', icon: '🏎️' },
+                        { time: '명소', desc: '<strong>블루라군</strong> 물놀이 및 자유시간', icon: '🏊' },
+                        { time: '힐링', desc: '<strong>전신 마사지 (2시간)</strong> <span class="text-xs bg-green-100 text-green-600 px-1 rounded">포함 특전</span>', icon: '💆' },
+                        { time: '투어', desc: '쏭강 <strong>롱테일 보트</strong> 체험', icon: '🚤' },
+                        { time: '석식', desc: '강변 BBQ 파티', icon: '🍖' }
+                    ]
+                },
+                day4: {
+                    title: 'Day 4: 6/26 (금) - 굿바이 라오스',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 후 비엔티엔으로 이동', icon: '🚌' },
+                        { time: '관광', desc: '<strong>빠뚜싸이</strong> (독립기념탑) & <strong>오가닉 팜</strong> 체험', icon: '🏛️' },
+                        { time: '관광', desc: 'COPE 수족 박물관 방문', icon: '🖼️' },
+                        { time: '석식', desc: '신닷까올리 (라오스식 샤브샤브)', icon: '🍲' },
+                        { time: '쇼핑', desc: '<strong>메콩강 야시장</strong> 투어', icon: '🌙' },
+                        { time: '21:30', desc: '공항 이동 및 출국 수속', icon: '🛫' }
+                    ]
+                },
+                day5: {
+                    title: 'Day 5: 6/27 (토) - 도착',
+                    items: [
+                        { time: '00:50', desc: '비엔티엔 출발 (7C2402)', icon: '✈️' },
+                        { time: '08:10', desc: '인천국제공항 도착 & 해산', icon: '🏠' }
+                    ]
+                }
+            };
+
+            const tabsContainer = document.getElementById('tabs-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            function renderTabContent(day) {
+                const data = scheduleData[day];
+                let content = `<div class="animate-fade-in"><h3 class="text-xl font-bold mb-6 text-slate-800 border-l-4 border-green-500 pl-3">${data.title}</h3><ul class="space-y-6">`;
+                data.items.forEach(item => {
+                    content += `
+                        <li class="timeline-item relative pl-8 pb-2">
+                            <div class="absolute left-0 top-1 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-xs border border-green-200">●</div>
+                            <div>
+                                <span class="inline-block bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded mb-1">${item.time}</span>
+                                <p class="text-slate-700 text-base leading-snug">${item.desc}</p>
+                            </div>
+                        </li>`;
+                });
+                content += '</ul></div>';
+                tabsContainer.innerHTML = content;
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active', 'text-green-600', 'border-green-600'));
+                    button.classList.add('active', 'text-green-600', 'border-green-600'); 
+                    renderTabContent(button.dataset.tab);
+                });
+            });
+            renderTabContent('day1'); // Initial Render
+
+            // 3. Checklist & Memo
+            const checklistItems = [
+                { id: 'pass', text: '여권 (유효기간 6개월↑)' },
+                { id: 'eticket', text: '항공권 E-Ticket' },
+                { id: 'shoes', text: '아쿠아슈즈 (블루라군용)' },
+                { id: 'waterbag', text: '방수팩/방수가방' },
+                { id: 'swim', text: '수영복 & 래쉬가드' },
+                { id: 'towel', text: '비치타월 (호텔 대여 가능)' },
+                { id: 'sun', text: '선크림 & 선글라스 & 모자' },
+                { id: 'mos', text: '모기 기피제/벌레 약' },
+                { id: 'money', text: '달러 환전 (매너팁용 $1 권장)' },
+                { id: 'coat', text: '얇은 긴팔 (차량 에어컨 대비)' }
+            ];
+            
+            const checkContainer = document.getElementById('checklist-container');
+            checklistItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center p-3 bg-slate-50 rounded-lg hover:bg-green-50 transition-colors cursor-pointer';
+                div.innerHTML = `
+                    <input type="checkbox" id="${item.id}" class="accent-green-500 w-4 h-4 cursor-pointer">
+                    <label for="${item.id}" class="ml-3 text-sm text-slate-700 cursor-pointer flex-grow select-none">${item.text}</label>
+                `;
+                checkContainer.appendChild(div);
+                
+                const checkbox = div.querySelector('input');
+                checkbox.checked = localStorage.getItem('laos_check_' + item.id) === 'true';
+                
+                // Toggle wrapper click
+                div.addEventListener('click', (e) => {
+                    if (e.target !== checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        checkbox.dispatchEvent(new Event('change'));
+                    }
+                });
+
+                checkbox.addEventListener('change', (e) => {
+                    localStorage.setItem('laos_check_' + item.id, e.target.checked);
+                    div.classList.toggle('bg-green-50', e.target.checked);
+                    div.querySelector('label').classList.toggle('line-through', e.target.checked);
+                    div.querySelector('label').classList.toggle('text-green-400', e.target.checked);
+                });
+                
+                // Initial style set
+                if(checkbox.checked) {
+                    div.classList.add('bg-green-50');
+                    div.querySelector('label').classList.add('line-through', 'text-green-400');
+                }
+            });
+
+            window.resetChecklist = function() {
+                if(confirm('체크리스트를 초기화 하시겠습니까?')) {
+                    checklistItems.forEach(item => {
+                        localStorage.removeItem('laos_check_' + item.id);
+                        const cb = document.getElementById(item.id);
+                        cb.checked = false;
+                        cb.dispatchEvent(new Event('change'));
+                    });
+                }
+            };
+
+            // Memo Logic
+            const memoArea = document.getElementById('travel-memo');
+            const saveStatus = document.getElementById('save-status');
+            memoArea.value = localStorage.getItem('laos_memo_v1') || '';
+            
+            memoArea.addEventListener('input', () => {
+                localStorage.setItem('laos_memo_v1', memoArea.value);
+                saveStatus.innerText = '저장됨 ' + new Date().toLocaleTimeString();
+                saveStatus.classList.add('text-green-500');
+                setTimeout(() => saveStatus.classList.remove('text-green-500'), 1000);
+            });
+        });
+    </script>
+</body>
+</html>
